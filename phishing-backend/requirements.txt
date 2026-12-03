@@ -2,3 +2,6 @@ joblib
 numpy
 scikit-learn
 tldextract
+requests
+beautifulsoup4
+lxml

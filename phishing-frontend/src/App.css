@@ -1,16 +1,68 @@
 .app-container {
-  width: 95%;
-  margin: auto;
-  padding: 40px;
-  font-family: Arial, sans-serif;
-  background-color: #020617;
   min-height: 100vh;
-  color: white;
+  background: radial-gradient(circle at top, #0f172a 0%, #020617 70%);
+  color: #f8fafc;
+  padding: 36px 16px 60px;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+}
+
+.app-shell {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 24px;
 }
 
 .title {
-  text-align: center;
-  margin-bottom: 20px;
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tab-btn {
+  background: #0f172a;
+  color: #cbd5e1;
+  border: 1px solid #1e293b;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tab-btn.active {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #ffffff;
+}
+
+.deep-scan-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.deep-scan-toggle small {
+  color: #94a3b8;
 }
 
 .input-block {
@@ -18,23 +70,185 @@
   gap: 10px;
 }
 
-input {
+input[type="text"],
+textarea {
   flex: 1;
-  padding: 10px;
-  border-radius: 5px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: 2px solid #6366f1;
+  border-color: transparent;
 }
 
 button {
-  padding: 10px 15px;
-  border-radius: 5px;
+  padding: 10px 18px;
+  border-radius: 8px;
   border: none;
   background-color: #6366f1;
   color: white;
+  font-weight: 600;
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  background-color: #1e293b;
+  color: #cbd5e1;
+}
+
+.samples-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.samples-label {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.sample-chip {
+  background: #1e293b;
+  color: #cbd5e1;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  border-radius: 999px;
+}
+
+.sample-chip:hover:not(:disabled) {
+  background: #334155;
+}
+
+.bulk-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bulk-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .error {
-  margin-top: 10px;
-  color: #ef4444;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
   text-align: center;
+}
+
+.bulk-results,
+.history-section {
+  margin-top: 24px;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.bulk-results h3,
+.history-header h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.bulk-table-wrap {
+  overflow-x: auto;
+}
+
+.bulk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.bulk-table th,
+.bulk-table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.mono-cell {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  word-break: break-all;
+}
+
+.pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pill.safe {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+
+.pill.warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.pill.danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.text-btn {
+  background: transparent;
+  color: #94a3b8;
+  padding: 4px 8px;
+  font-size: 0.82rem;
+}
+
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-link {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #020617;
+  border: 1px solid #1e293b;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.history-link:hover {
+  border-color: #475569;
 }
